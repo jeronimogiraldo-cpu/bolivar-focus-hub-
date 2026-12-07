@@ -14,6 +14,20 @@
   --radius-md: 10px;
 }
 
+:root[data-theme="dark"] {
+  --bg-page: #0b1120;
+  --bg-card: #111827;
+  --bg-subtle: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --accent-primary: #3b82f6;
+  --accent-primary-hover: #2563eb;
+  --accent-gold: #f59e0b;
+  --accent-success: #10b981;
+  --border-color: #273449;
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -465,6 +479,92 @@ body {
 
 .empty-state.hidden {
   display: none;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.theme-toggle-btn:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.98);
+}
+
+.stats-header {
+  margin-bottom: 1rem;
+}
+
+.stats-reset-btn {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.82rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.stat-box {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.stat-label {
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-theme="dark"] .subject-Math {
+  background-color: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+}
+
+:root[data-theme="dark"] .subject-Science {
+  background-color: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+}
+
+:root[data-theme="dark"] .subject-English {
+  background-color: rgba(245, 158, 11, 0.22);
+  color: #fcd34d;
+}
+
+:root[data-theme="dark"] .subject-History {
+  background-color: rgba(249, 115, 22, 0.22);
+  color: #fdba74;
+}
+
+:root[data-theme="dark"] .subject-AI {
+  background-color: rgba(167, 139, 250, 0.22);
+  color: #c4b5fd;
 }
 
 .app-footer {
