@@ -73,6 +73,39 @@
         </div>
       </details>
     </section>
+
+    <section class="card tasks-card" aria-label="Lista de Tareas Académicas">
+      <div class="card-header">
+        <div>
+          <h2>Lista de Tareas Académicas</h2>
+          <p class="card-subtitle">Organiza tus entregas por materia y guarda tu progreso automáticamente.</p>
+        </div>
+        <span class="status-pill" id="tasks-summary">0 pendientes</span>
+      </div>
+
+      <form class="task-form" id="task-form">
+        <input
+          type="text"
+          id="task-input"
+          class="task-input"
+          placeholder="Ej. Resolver práctica de Cálculo AP..."
+          aria-label="Nueva tarea académica"
+          maxlength="140"
+          required
+        />
+        <select id="task-subject" class="task-subject" aria-label="Materia">
+          <option value="Math">Math</option>
+          <option value="Science">Science</option>
+          <option value="English">English</option>
+          <option value="History">History</option>
+          <option value="AI">AI</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Agregar</button>
+      </form>
+
+      <ul class="task-list" id="task-list" aria-live="polite"></ul>
+      <p class="empty-state" id="tasks-empty">No hay tareas registradas todavía. ¡Agrega tu primera tarea arriba!</p>
+    </section>
   </main>
 
   <footer class="app-footer">

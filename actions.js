@@ -229,4 +229,135 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateModeButtonsText();
   updateDisplay();
+
+  // --- Gestor de Tareas Académicas con localStorage ---
+  const TASKS_STORAGE_KEY = "bolivar_focus_hub_tasks_v1";
+  const taskForm = document.getElementById("task-form");
+  const taskInput = document.getElementById("task-input");
+  const taskSubject = document.getElementById("task-subject");
+  const taskList = document.getElementById("task-list");
+  const tasksEmpty = document.getElementById("tasks-empty");
+  const tasksSummary = document.getElementById("tasks-summary");
+
+  let tasks = loadTasks();
+
+  function loadTasks() {
+    try {
+      const raw = localStorage.getItem(TASKS_STORAGE_KEY);
+      if (!raw) {
+        return [];
+      }
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveTasks() {
+    try {
+      localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(tasks));
+    } catch {
+      // Ignore storage quota or private-mode errors
+    }
+  }
+
+  function updateTasksSummary() {
+    const pendingCount = tasks.filter((t) => !t.completed).length;
+    const completedCount = tasks.length - pendingCount;
+    tasksSummary.textContent = `${pendingCount} pendientes · ${completedCount} completadas`;
+    tasksEmpty.classList.toggle("hidden", tasks.length > 0);
+  }
+
+  function toggleTask(taskId) {
+    tasks = tasks.map((task) =>
+      task.id === taskId ? { ...task, completed: !task.completed } : task
+    );
+    saveTasks();
+    renderTasks();
+  }
+
+  function deleteTask(taskId) {
+    tasks = tasks.filter((task) => task.id !== taskId);
+    saveTasks();
+    renderTasks();
+  }
+
+  function createTaskElement(task) {
+    const li = document.createElement("li");
+    li.className = "task-item";
+    if (task.completed) {
+      li.classList.add("completed");
+    }
+
+    const main = document.createElement("div");
+    main.className = "task-main";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "task-checkbox";
+    checkbox.checked = Boolean(task.completed);
+    checkbox.setAttribute("aria-label", `Marcar "${task.title}" como completada`);
+    checkbox.addEventListener("change", () => toggleTask(task.id));
+
+    const textSpan = document.createElement("span");
+    textSpan.className = "task-text";
+    textSpan.textContent = task.title;
+
+    main.appendChild(checkbox);
+    main.appendChild(textSpan);
+
+    const actions = document.createElement("div");
+    actions.className = "task-actions";
+
+    const badge = document.createElement("span");
+    badge.className = `subject-badge subject-${task.subject}`;
+    badge.textContent = task.subject;
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.type = "button";
+    deleteBtn.className = "task-delete-btn";
+    deleteBtn.textContent = "Eliminar";
+    deleteBtn.setAttribute("aria-label", `Eliminar "${task.title}"`);
+    deleteBtn.addEventListener("click", () => deleteTask(task.id));
+
+    actions.appendChild(badge);
+    actions.appendChild(deleteBtn);
+
+    li.appendChild(main);
+    li.appendChild(actions);
+    return li;
+  }
+
+  function renderTasks() {
+    taskList.innerHTML = "";
+    tasks.forEach((task) => {
+      taskList.appendChild(createTaskElement(task));
+    });
+    updateTasksSummary();
+  }
+
+  function addTask(event) {
+    event.preventDefault();
+    const title = taskInput.value.trim();
+    if (!title) {
+      return;
+    }
+
+    const newTask = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      title,
+      subject: taskSubject.value,
+      completed: false,
+    };
+
+    tasks.unshift(newTask);
+    saveTasks();
+    renderTasks();
+    taskInput.value = "";
+    taskInput.focus();
+  }
+
+  taskForm.addEventListener("submit", addTask);
+  renderTasks();
 });
