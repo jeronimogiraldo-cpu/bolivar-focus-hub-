@@ -153,6 +153,10 @@ document.addEventListener("DOMContentLoaded", () => {
     startBtn.disabled = false;
     pauseBtn.disabled = true;
     playCompletionAlert();
+
+    if (currentMode === "focus" || currentMode === "demo") {
+      recordStudySession(totalSeconds);
+    }
   }
 
   function startTimer() {
@@ -360,4 +364,128 @@ document.addEventListener("DOMContentLoaded", () => {
 
   taskForm.addEventListener("submit", addTask);
   renderTasks();
+
+  // --- Estadísticas de Estudio hoy (localStorage) ---
+  const STATS_STORAGE_KEY = "bolivar_focus_hub_stats_v1";
+  const statSessionsEl = document.getElementById("stat-sessions");
+  const statMinutesEl = document.getElementById("stat-minutes");
+  const resetStatsBtn = document.getElementById("reset-stats-btn");
+
+  function getTodayKey() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  }
+
+  function loadTodayStats() {
+    const today = getTodayKey();
+    try {
+      const raw = localStorage.getItem(STATS_STORAGE_KEY);
+      if (!raw) {
+        return { date: today, sessions: 0, studySeconds: 0 };
+      }
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.date === today) {
+        return {
+          date: today,
+          sessions: Number(parsed.sessions) || 0,
+          studySeconds: Number(parsed.studySeconds) || 0,
+        };
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return { date: today, sessions: 0, studySeconds: 0 };
+  }
+
+  let todayStats = loadTodayStats();
+
+  function saveTodayStats() {
+    try {
+      localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(todayStats));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  function formatStudiedMinutes(seconds) {
+    if (seconds <= 0) {
+      return "0";
+    }
+    if (seconds % 60 === 0) {
+      return String(seconds / 60);
+    }
+    return (seconds / 60).toFixed(1);
+  }
+
+  function renderStats() {
+    const currentDay = getTodayKey();
+    if (todayStats.date !== currentDay) {
+      todayStats = { date: currentDay, sessions: 0, studySeconds: 0 };
+      saveTodayStats();
+    }
+    statSessionsEl.textContent = String(todayStats.sessions);
+    statMinutesEl.textContent = formatStudiedMinutes(todayStats.studySeconds);
+  }
+
+  function recordStudySession(durationSeconds) {
+    const currentDay = getTodayKey();
+    if (todayStats.date !== currentDay) {
+      todayStats = { date: currentDay, sessions: 0, studySeconds: 0 };
+    }
+    todayStats.sessions += 1;
+    todayStats.studySeconds += Math.max(0, durationSeconds);
+    saveTodayStats();
+    renderStats();
+  }
+
+  function resetTodayStats() {
+    todayStats = { date: getTodayKey(), sessions: 0, studySeconds: 0 };
+    saveTodayStats();
+    renderStats();
+  }
+
+  resetStatsBtn.addEventListener("click", resetTodayStats);
+  renderStats();
+
+  // --- Tema Visual: Modo Claro / Modo Oscuro ---
+  const THEME_STORAGE_KEY = "bolivar_focus_hub_theme_v1";
+  const themeToggleBtn = document.getElementById("theme-toggle-btn");
+  const themeIcon = document.getElementById("theme-icon");
+  const themeLabel = document.getElementById("theme-label");
+
+  function getSavedTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === "dark" || saved === "light") {
+        return saved;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return "light";
+  }
+
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+    themeIcon.textContent = isDark ? "☀️" : "🌙";
+    themeLabel.textContent = isDark ? "Modo Claro" : "Modo Oscuro";
+  }
+
+  let currentTheme = getSavedTheme();
+  applyTheme(currentTheme);
+
+  themeToggleBtn.addEventListener("click", () => {
+    currentTheme = currentTheme === "dark" ? "light" : "dark";
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, currentTheme);
+    } catch {
+      // Ignore storage errors
+    }
+    applyTheme(currentTheme);
+  });
 });

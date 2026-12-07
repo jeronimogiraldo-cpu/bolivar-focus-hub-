@@ -14,10 +14,33 @@
         <h1>Bolívar Study &amp; Focus Hub</h1>
         <p class="subtitle">Organiza tus bloques de estudio para exámenes AP, ensayos y proyectos finales.</p>
       </div>
+      <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-pressed="false">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+        <span id="theme-label">Modo Oscuro</span>
+      </button>
     </div>
   </header>
 
   <main class="hub-container">
+    <section class="card stats-card" aria-label="Estadísticas de Estudio">
+      <div class="card-header stats-header">
+        <div>
+          <h2>Estadísticas de Estudio</h2>
+          <p class="card-subtitle">Resumen de tu progreso acumulado hoy.</p>
+        </div>
+        <button type="button" class="btn btn-outline stats-reset-btn" id="reset-stats-btn">Reiniciar hoy</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Sesiones Completadas</span>
+          <strong class="stat-value" id="stat-sessions">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Minutos Totales Estudiados</span>
+          <strong class="stat-value" id="stat-minutes">0</strong>
+        </div>
+      </div>
+    </section>
     <section class="card timer-card" aria-label="Temporizador Pomodoro">
       <div class="card-header">
         <div>
