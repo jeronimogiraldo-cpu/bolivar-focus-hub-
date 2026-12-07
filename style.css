@@ -314,6 +314,159 @@ body {
   font-size: 0.85rem;
 }
 
+.task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.task-input {
+  flex: 1 1 240px;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.task-input:focus,
+.task-subject:focus,
+.config-field input:focus {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 1px;
+}
+
+.task-subject {
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-page);
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+.task-item.completed {
+  opacity: 0.72;
+}
+
+.task-main {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.task-checkbox {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--accent-success);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.task-text {
+  font-size: 0.96rem;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.subject-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.subject-Math {
+  background-color: rgba(29, 78, 216, 0.14);
+  color: #1d4ed8;
+}
+
+.subject-Science {
+  background-color: rgba(5, 150, 105, 0.14);
+  color: #059669;
+}
+
+.subject-English {
+  background-color: rgba(217, 119, 6, 0.16);
+  color: #b45309;
+}
+
+.subject-History {
+  background-color: rgba(180, 83, 9, 0.14);
+  color: #9a3412;
+}
+
+.subject-AI {
+  background-color: rgba(124, 58, 237, 0.14);
+  color: #6d28d9;
+}
+
+.task-delete-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.3rem 0.55rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.task-delete-btn:hover {
+  color: #dc2626;
+  background-color: rgba(220, 38, 38, 0.1);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  padding: 1.25rem 0.5rem;
+}
+
+.empty-state.hidden {
+  display: none;
+}
+
 .app-footer {
   text-align: center;
   padding: 1.25rem;
