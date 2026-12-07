@@ -18,9 +18,60 @@
   </header>
 
   <main class="hub-container">
-    <section class="card placeholder-card" aria-label="Panel de estudio">
-      <h2>Centro de Enfoque</h2>
-      <p>Espacio modular listo para integrar el temporizador Pomodoro, gestor de tareas por materia y estadísticas de estudio.</p>
+    <section class="card timer-card" aria-label="Temporizador Pomodoro">
+      <div class="card-header">
+        <div>
+          <h2>Temporizador Pomodoro</h2>
+          <p class="card-subtitle" id="timer-mode-label">Modo actual: Enfoque Profundo</p>
+        </div>
+        <span class="status-pill" id="timer-status-badge">Listo</span>
+      </div>
+
+      <div class="mode-selector" role="group" aria-label="Modos del temporizador">
+        <button type="button" class="mode-btn active" data-mode="focus">Enfoque Profundo (25 min)</button>
+        <button type="button" class="mode-btn" data-mode="short">Descanso Corto (5 min)</button>
+        <button type="button" class="mode-btn" data-mode="long">Descanso Largo (15 min)</button>
+        <button type="button" class="mode-btn demo-btn" data-mode="demo">Demo Rápida (10 seg)</button>
+      </div>
+
+      <div class="timer-display-wrapper">
+        <div class="timer-display" id="timer-display" aria-live="polite">25:00</div>
+      </div>
+
+      <div class="progress-section" aria-label="Progreso del bloque">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="timer-progressbar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="progress-percent">0% completado</span>
+          <span id="timer-feedback" class="timer-feedback"></span>
+        </div>
+      </div>
+
+      <div class="timer-controls">
+        <button type="button" class="btn btn-primary" id="start-btn">Iniciar</button>
+        <button type="button" class="btn btn-secondary" id="pause-btn" disabled>Pausar</button>
+        <button type="button" class="btn btn-outline" id="reset-btn">Reiniciar</button>
+      </div>
+
+      <details class="timer-config">
+        <summary>Configurar duraciones personalizadas (minutos)</summary>
+        <div class="config-grid">
+          <label class="config-field">
+            <span>Enfoque Profundo</span>
+            <input type="number" id="config-focus" min="1" max="120" value="25" />
+          </label>
+          <label class="config-field">
+            <span>Descanso Corto</span>
+            <input type="number" id="config-short" min="1" max="60" value="5" />
+          </label>
+          <label class="config-field">
+            <span>Descanso Largo</span>
+            <input type="number" id="config-long" min="1" max="90" value="15" />
+          </label>
+          <button type="button" class="btn btn-outline config-apply-btn" id="apply-config-btn">Aplicar</button>
+        </div>
+      </details>
     </section>
   </main>
 
